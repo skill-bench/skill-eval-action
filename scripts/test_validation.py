@@ -17,7 +17,7 @@ os.environ.setdefault("SKILL_NAME", "test")
 os.environ.setdefault("SKILL_PATH", ".")
 os.environ.setdefault("WORKSPACE", "/tmp/skill-eval-test")
 
-from eval import (  # noqa: E402
+from eval import (
     _normalize_allowed_tools,
     _safe_yaml_load,
     discover_evals,

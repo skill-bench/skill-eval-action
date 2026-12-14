@@ -102,11 +102,11 @@ def find_existing_comment() -> str | None:
         result = subprocess.run(
             ["gh", "api", f"repos/{REPO}/issues/{PR_NUMBER}/comments",
              "--jq", f'[.[] | select(.body | contains("{MARKER}"))][0].id'],
-            capture_output=True, text=True, timeout=10,
+            capture_output=True, text=True, check=False, timeout=10,
         )
         comment_id = result.stdout.strip()
         return comment_id if comment_id and comment_id != "null" else None
-    except Exception:
+    except Exception:  # noqa: BLE001 - lookup failure falls back to a new comment
         return None
 
 
@@ -118,14 +118,14 @@ def post_or_update_comment(body: str) -> None:
         subprocess.run(
             ["gh", "api", f"repos/{REPO}/issues/comments/{existing_id}",
              "--method", "PATCH", "--field", f"body={body}"],
-            capture_output=True, text=True, timeout=10,
+            capture_output=True, text=True, check=False, timeout=10,
         )
         print(f"Updated existing comment {existing_id}")
     else:
         subprocess.run(
             ["gh", "api", f"repos/{REPO}/issues/{PR_NUMBER}/comments",
              "--method", "POST", "--field", f"body={body}"],
-            capture_output=True, text=True, timeout=10,
+            capture_output=True, text=True, check=False, timeout=10,
         )
         print("Posted new comment")
 

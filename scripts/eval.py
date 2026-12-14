@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -249,7 +249,7 @@ def _run_claude(
         try:
             result = subprocess.run(
                 cmd,
-                capture_output=True, text=True,
+                capture_output=True, text=True, check=False,
                 timeout=timeout, cwd=str(work_dir), env=env,
             )
             # Check for empty response (API error, rate limit)
@@ -289,9 +289,12 @@ def _parse_stream_json(stdout: str) -> dict:
             for content in event.get("message", {}).get("content", []):
                 if content.get("type") == "text":
                     response_text += content.get("text", "")
-                elif content.get("type") == "tool_use":
-                    if content.get("name") == "Skill" and SKILL_NAME in json.dumps(content.get("input", {})):
-                        skill_triggered = True
+                elif (
+                    content.get("type") == "tool_use"
+                    and content.get("name") == "Skill"
+                    and SKILL_NAME in json.dumps(content.get("input", {}))
+                ):
+                    skill_triggered = True
         elif event.get("type") == "result":
             usage = event.get("usage", {})
             total_tokens = (
@@ -370,7 +373,7 @@ def execute_case(case: dict, skill_content: str, case_dir: Path) -> dict:
         }
     except subprocess.TimeoutExpired:
         return {"name": case["name"], "status": "timeout", "elapsed": round(time.time() - start, 1), "tokens": 0, "response": ""}
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - any failure marks the case as errored
         return {"name": case["name"], "status": "error", "elapsed": 0, "tokens": 0, "response": "", "error": str(e)}
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)
@@ -411,7 +414,7 @@ Output ONLY valid JSON in this exact format (no markdown, no explanation):
         try:
             result = subprocess.run(
                 ["claude", "-p", grader_prompt, "--output-format", "text"],
-                capture_output=True, text=True, timeout=60, env=env,
+                capture_output=True, text=True, check=False, timeout=60, env=env,
             )
             output = result.stdout.strip()
             if "```json" in output:
@@ -436,7 +439,7 @@ Output ONLY valid JSON in this exact format (no markdown, no explanation):
             }
             (case_dir / "grading.json").write_text(json.dumps(fallback, indent=2) + "\n")
             return fallback
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - any failure fails all criteria
             fallback = {
                 "expectations": [{"text": c, "passed": False, "evidence": f"Grading failed: {e}"} for c in criteria],
                 "summary": {"passed": 0, "failed": len(criteria), "total": len(criteria), "pass_rate": 0.0},
@@ -521,7 +524,7 @@ def main() -> None:
     # Write summary
     summary = {
         "skill_name": SKILL_NAME,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "total_cases": len(cases),
         "total_passed": total_passed,
         "total_criteria": total_criteria,

@@ -55,7 +55,7 @@ jobs:
           - k8s-operator-sdk
           - secure-gh-workflow
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - uses: skill-bench/skill-eval-action@v1
         with:
@@ -87,7 +87,7 @@ jobs:
       skills: ${{ steps.discover.outputs.skills }}
       count: ${{ steps.discover.outputs.count }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           sparse-checkout: skills
@@ -112,7 +112,7 @@ jobs:
       matrix:
         skill: ${{ fromJSON(needs.discover.outputs.skills) }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - uses: skill-bench/skill-eval-action@v1
         with:
@@ -133,7 +133,7 @@ jobs:
     outputs:
       skills: ${{ steps.filter.outputs.skills }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -155,7 +155,7 @@ jobs:
       matrix:
         skill: ${{ fromJSON(needs.changed.outputs.skills) }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - uses: skill-bench/skill-eval-action@v1
         with:

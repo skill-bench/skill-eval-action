@@ -11,5 +11,5 @@
 - [ ] I have read the [CONTRIBUTING](CONTRIBUTING.md) guide
 - [ ] My changes don't break existing functionality
 - [ ] I have updated the README if needed
-- [ ] `ruff check scripts/` passes
+- [ ] `uvx ruff@0.15.18 check scripts/` passes
 - [ ] `zizmor action.yml` passes with no findings

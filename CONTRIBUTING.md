@@ -6,7 +6,7 @@ Thanks for your interest in contributing to skill-eval-action!
 
 1. [Fork](https://github.com/skill-bench/skill-eval-action/fork) and clone the repository
 2. Make your changes
-3. Run `ruff check scripts/` and `zizmor action.yml` to lint
+3. Run `uvx ruff@0.15.18 check scripts/` (the version CI pins) and `zizmor action.yml` to lint
 4. Push to your fork and [submit a pull request](https://github.com/skill-bench/skill-eval-action/compare)
 
 ## Guidelines
@@ -20,6 +20,7 @@ Thanks for your interest in contributing to skill-eval-action!
 
 Releases are managed via the `release.yml` workflow:
 
-1. Tag a new version: `git tag v1.0.1 && git push origin v1.0.1`
-2. The workflow creates a GitHub Release and updates the `v1` major tag
-3. Edit the release on GitHub and check "Publish to Marketplace"
+1. Add the version's entry to `CHANGELOG.md` and merge it to `main`
+2. Publish a GitHub Release: `gh release create v1.0.1 --notes-file <notes>` (a pushed tag alone does not trigger the workflow)
+3. The workflow moves the `v1` major tag to the new release
+4. Edit the release on GitHub and check "Publish to Marketplace"

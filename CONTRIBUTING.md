@@ -6,7 +6,7 @@ Thanks for your interest in contributing to skill-eval-action!
 
 1. [Fork](https://github.com/skill-bench/skill-eval-action/fork) and clone the repository
 2. Make your changes
-3. Run `uvx ruff@0.15.18 check scripts/` (the version CI pins) and `zizmor action.yml` to lint
+3. Run `uvx ruff@0.17.7 check scripts/` (the version CI pins) and `zizmor action.yml` to lint
 4. Push to your fork and [submit a pull request](https://github.com/skill-bench/skill-eval-action/compare)
 
 ## Guidelines

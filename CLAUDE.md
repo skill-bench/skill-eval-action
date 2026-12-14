@@ -9,8 +9,8 @@ A GitHub Action (composite) that evaluates Claude Code skills against YAML test 
 ## Commands
 
 ```bash
-# Lint Python (CI pins ruff 0.15.18; newer default rules fail)
-uvx ruff@0.15.18 check scripts/
+# Lint Python (same ruff version as ci.yml)
+uvx ruff@0.17.7 check scripts/
 
 # Security/best-practice lint for GitHub Actions workflows
 zizmor action.yml .github/workflows/*.yml
@@ -43,7 +43,7 @@ YAML files in `<skill-path>/evals/` with fields: `name`, `prompt`, `files` (opti
 ## Dependencies
 
 - **Runtime:** Python 3.13, Node.js 22, PyYAML, `@anthropic-ai/claude-code` (npm)
-- **Dev:** ruff (pinned 0.15.18 in `ci.yml`), zizmor, uv
+- **Dev:** ruff (pinned 0.17.7 in `ci.yml`), zizmor, uv
 
 ## CI Workflows
 

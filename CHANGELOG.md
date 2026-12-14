@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.1
+
+- Bump the pinned claude CLI (`@anthropic-ai/claude-code`) from 2.1.185 to 2.1.346 (#4)
+- Bump `actions/setup-node` to v7.2.0, `actions/setup-python` to v7.1.0 and `actions/upload-artifact` to v7.0.2, SHA-pinned (#4)
+- Fix the Dependabot config (invalid `cooldown` keys kept it from running) and add the `npm` ecosystem so the claude CLI pin is updated too (#5)
+
 ## v1.3.0
 
 - Add `allowed-tools` and `permission-mode` inputs to grant scoped tool permissions to the skill under test, forwarded to `claude --allowedTools` / `--permission-mode`. Fixes skills that diagnose by running read-only commands failing because every tool call was auto-denied (#2)

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.2
+
+- PR comment: a failed post or update now logs a `::warning::` with the `gh api` error instead of reporting success; the step still passes, so fork PRs with a read-only token are not failed (#9)
+- Upgrade ruff to 0.17.7 and fix its new default-rule findings, no behavior change (#8)
+- Docs: README examples use `actions/checkout` v7, contributor docs match the CI ruff pin and the release process (#7)
+
 ## v1.3.1
 
 - Bump the pinned claude CLI (`@anthropic-ai/claude-code`) from 2.1.185 to 2.1.346 (#4)

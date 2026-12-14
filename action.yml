@@ -82,12 +82,12 @@ runs:
         ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
 
     - name: Setup Node.js
-      uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         node-version: ${{ inputs.node-version }}
 
     - name: Setup Python
-      uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: '3.13'
 
@@ -145,7 +145,7 @@ runs:
 
     - name: Upload eval viewer
       if: inputs.upload-viewer == 'true'
-      uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: ${{ steps.artifact-name.outputs.name }}
         path: ${{ steps.artifact-name.outputs.path }}

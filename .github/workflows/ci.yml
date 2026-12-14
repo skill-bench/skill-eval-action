@@ -24,7 +24,7 @@ jobs:
           enable-cache: 'false'
 
       - name: Install tools
-        run: uv pip install ruff==0.16.10 pyyaml zizmor
+        run: uv pip install ruff==0.15.18 pyyaml zizmor
 
       - name: Lint Python scripts
         run: ruff check scripts/

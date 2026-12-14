@@ -115,19 +115,20 @@ def post_or_update_comment(body: str) -> None:
     existing_id = find_existing_comment()
 
     if existing_id:
-        subprocess.run(
-            ["gh", "api", f"repos/{REPO}/issues/comments/{existing_id}",
-             "--method", "PATCH", "--field", f"body={body}"],
-            capture_output=True, text=True, check=False, timeout=10,
-        )
-        print(f"Updated existing comment {existing_id}")
+        cmd = ["gh", "api", f"repos/{REPO}/issues/comments/{existing_id}",
+               "--method", "PATCH", "--field", f"body={body}"]
+        done = f"Updated existing comment {existing_id}"
     else:
-        subprocess.run(
-            ["gh", "api", f"repos/{REPO}/issues/{PR_NUMBER}/comments",
-             "--method", "POST", "--field", f"body={body}"],
-            capture_output=True, text=True, check=False, timeout=10,
-        )
-        print("Posted new comment")
+        cmd = ["gh", "api", f"repos/{REPO}/issues/{PR_NUMBER}/comments",
+               "--method", "POST", "--field", f"body={body}"]
+        done = "Posted new comment"
+
+    result = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=10)
+    # warn, not fail: fork PRs get a read-only token
+    if result.returncode != 0:
+        print(f"::warning::Failed to post PR comment (exit {result.returncode}): {result.stderr.strip()}")
+        return
+    print(done)
 
 
 def main() -> None:
